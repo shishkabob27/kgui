@@ -12,7 +12,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\KGUI\KGUI.csproj" />
     <ProjectReference Include="..\..\src\KGUI.SDL\KGUI.SDL.csproj" />
-    <ProjectReference Include="..\..\src\KGUI.Silk\KGUI.Silk.csproj" />
   </ItemGroup>
 
   <ItemGroup>
