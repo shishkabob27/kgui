@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageTestsWindow title="dogs" width="512" height="400" resizable="true">
+	
+    <Image pinnedTop="4" pinnedLeft="4" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedRight="4" pinnedTop="4" pinnedBottom="4" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedLeft="4" pinnedTop="262" width="350" backgroundColor="#FF0000" scaleMode="fit" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedLeft="308" pinnedTop="4" width="150" height="254" scaleMode="fill" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedLeft="508" pinnedTop="4" width="600" height="300" scaleMode="loopx" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedLeft="408" pinnedTop="290" width="80" height="500" scaleMode="loopy" path="resource/graphics/dog.jpg" />
+
+    <Image pinnedLeft="508" pinnedTop="290" width="500" height="500" scaleMode="loopboth" path="resource/graphics/dog.jpg" />
+
+</ImageTestsWindow>

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Description>GUI toolkit for .NET. Pair with a backend package such as KGUI.SDL.</Description>
+    <AssemblyName>KGUI</AssemblyName>
+    <RootNamespace>KGUI</RootNamespace>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Include="assets/**/*" />
+  </ItemGroup>
+
+</Project>

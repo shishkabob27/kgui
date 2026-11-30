@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TabViewWindow title="Tab View Window" width="512" height="400" resizable="true">
+	
+    <TabView id="TabView" pinnedTop="16" pinnedBottom="16" pinnedLeft="16" pinnedRight="16" width="640" height="480">
+        <TabList id="TabList">
+            <TabItem tabId="TabPage1" x="0" y="0" width="80" text="Tab 1 checkbox!"/>
+            <TabItem tabId="TabPage2" x="0" y="0" width="80" text="Tab 2"/>
+            <TabItem tabId="TabPage3" x="0" y="0" width="80" text="Tab three"/>
+        </TabList>
+        <TabPage id="TabPage1">
+            <Checkbox x="0" y="0" width="100" height="24" text="bap" />
+        </TabPage>
+        <TabPage id="TabPage2">
+            <RadioButton x="0" y="0" width="100" height="24" text="Radio Button" />
+            <RadioButton x="0" y="24" width="100" height="24" text="Radio Button" />
+            <RadioButton x="0" y="48" width="100" height="24" text="Radio Button" enabled="false" />
+            <RadioButton x="0" y="72" width="100" height="24" text="Radio Button" />
+        </TabPage>
+        <TabPage id="TabPage3">
+            <Label x="0" y="0" width="100" height="24" text="Tab 3" />
+        </TabPage>
+    </TabView>
+</TabViewWindow>

@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>0.1.0-beta.1</Version>
+    <Authors>shishkabob27</Authors>
+    <Copyright>Copyright (c) 2026 shishkabob27</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/shishkabob27/kgui</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/shishkabob27/kgui</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>gui;ui</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

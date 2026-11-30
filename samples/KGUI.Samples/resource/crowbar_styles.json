@@ -1,0 +1,53 @@
+{
+    "colors": {
+        "WindowBG": "#4C5844",
+
+        "ControlBorder1": "#889180",
+        "ControlBorder2": "#282E22"
+    },
+    "appearances": {
+        "Button": {
+            "render": {
+                "normal": [
+                    "line(0, 0, width, 0, ControlBorder1)", // top
+                    "line(0, 0, 0, height, ControlBorder1)", // left
+                    "line(width, 0, width, height, ControlBorder2)", // right
+                    "line(0, height, width, height, ControlBorder2)", // bottom
+                ],
+                "hover": "normal",
+                "active": [
+                    "line(0, 0, width, 0, ControlBorder2)",
+                    "line(0, 0, 0, height, ControlBorder2)",
+                    "line(width, 0, width, height, ControlBorder1)",
+                    "line(0, height, width, height, ControlBorder1)"
+                ]
+            }
+        },
+        "TabPage": {
+            "render": {
+                "normal": [
+                    "line(0, 0, width, 0, ControlBorder1)",
+                    "line(0, 0, 0, height, ControlBorder1)",
+                    "line(width, 0, width, height, ControlBorder2)",
+                    "line(0, height, width, height, ControlBorder2)"
+                ]
+            }
+        },
+        "TabItem": {
+            "render": {
+                "normal": [
+                    "line(0, 0, width, 0, ControlBorder1)",
+                    "line(0, 0, 0, height-1, ControlBorder1)",
+                    "line(width, 0, width, height-1, ControlBorder2)"
+                ],
+                "hover": "normal",
+                "selected": [
+                    "line(0, 0, width, 0, ControlBorder1)",
+                    "line(0, 0, 0, height, ControlBorder1)",
+                    "line(width, 0, width, height, ControlBorder2)",
+                    "line(1, height, width-1, height, WindowBG)"
+                ]
+            }
+        }
+    }
+}

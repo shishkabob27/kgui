@@ -1,0 +1,23 @@
+<TestWindow title="Test Window" width="640" height="480" resizable="true">
+	<!-- This is a comment --> 
+	<Label x="0" y="8" width="104" height="24" text="Account name" textAlignment="east"/>
+	<TextEntry id="UserNameEdit" x="111" y="8" width="238" height="24" textHidden="false" maxChars="128" />
+
+	<Checkbox id="RememberPasswordCheckbox" x="8" y="48" width="285" height="24" text="Remember my password"/>
+
+	<Button id="AddEntryButton" x="10" y="80" width="80" height="24" text="Add" onClick="AddEntry" />
+	<Button id="RemoveEntryButton" x="95" y="80" width="84" height="24" text="Remove" onClick="RemoveEntry" />
+	<Button id="DisabledButton" x="185" y="80" width="84" height="24" text="Disabled" enabled="false" onClick="DisabledButtonClick" />
+	<Button id="ClearEntriesButton" x="275" y="80" width="84" height="24" text="Clear Entries" onClick="ClearEntries" />
+
+	<ListView id="EntriesListView" x="4" y="112" width="300" pinnedBottom="4">
+		<Label x="0" y="0" width="104" height="24" text="Entry" textAlignment="west"/>
+		<Label x="0" y="0" width="104" height="24" text="Entry" textAlignment="west"/>
+		<Label x="0" y="0" width="104" height="24" text="Entry" textAlignment="west"/>
+	</ListView>
+
+	<Button id="OpenTabViewButton" x="380" y="8" width="120" height="24" text="Open Tab View" onClick="OpenTabView" />
+	<Button id="LoadCrowbarStylesButton" x="380" y="36" width="120" height="24" text="Load Crowbar Styles" onClick="LoadCrowbarStyles" />
+	<Button id="LoadDefaultStylesButton" x="380" y="64" width="120" height="24" text="Load Default Styles" onClick="LoadDefaultStyles" />
+	<Button id="OpenImageTestsButton" x="380" y="92" width="120" height="24" text="Open Image Tests" onClick="OpenImageTests" />
+</TestWindow>
