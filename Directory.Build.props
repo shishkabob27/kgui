@@ -4,7 +4,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>0.1.0-beta.1</Version>
+    <Version>0.0.0-dev</Version>
     <Authors>shishkabob27</Authors>
     <Copyright>Copyright (c) 2026 shishkabob27</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
