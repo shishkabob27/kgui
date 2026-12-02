@@ -38,6 +38,12 @@ public class TestWindow(string uuid) : BaseWindow(uuid)
 		EntriesListView?.Clear();
 	}
 
+	public void LinkClicked(string target)
+	{
+		Console.WriteLine("Link clicked: " + target);
+		if (target == "action:clear") ClearEntries();
+	}
+
 	public void DisabledButtonClick()
 	{
 		Console.WriteLine("should never be called");

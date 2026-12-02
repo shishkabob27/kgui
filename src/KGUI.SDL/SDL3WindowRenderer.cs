@@ -237,7 +237,7 @@ namespace KGUI.SDL
 		private unsafe TTF_Font* GetOrLoadFont(string fontName)
 		{
 			//get font from styles manager
-			StylesManager.Font? font = StylesManager.Instance.GetFont(fontName);
+			StylesManager.FontFace? font = StylesManager.Instance.GetFontFace(fontName);
 			if (font == null)
 			{
 				return null;
@@ -246,7 +246,7 @@ namespace KGUI.SDL
 			//load font if not already loaded
 			if (!_fonts.TryGetValue(fontName, out nint fontPtr))
 			{
-				nint fontDataPtr = GetOrLoadFontDataPtr(font.Value.path, out nuint dataLength);
+				nint fontDataPtr = GetOrLoadFontDataPtr(font.Value.Path, out nuint dataLength);
 				if (fontDataPtr == 0)
 				{
 					Console.WriteLine($"Failed to load font {fontName}, unable to get font file");
@@ -254,12 +254,17 @@ namespace KGUI.SDL
 				}
 
 				SDL_IOStream* ioStream = SDL3.SDL_IOFromConstMem(fontDataPtr, dataLength);
-				TTF_Font* newFont = SDL3_ttf.TTF_OpenFontIO(ioStream, true, font.Value.size * _renderScale);
+				TTF_Font* newFont = SDL3_ttf.TTF_OpenFontIO(ioStream, true, font.Value.Size * _renderScale);
 				if (newFont == null)
 				{
 					Console.WriteLine($"Failed to load font {fontName}, unable to open font");
 					return null;
 				}
+
+				TTF_FontStyleFlags style = TTF_FontStyleFlags.TTF_STYLE_NORMAL;
+				if (font.Value.SyntheticStyle.HasFlag(TextStyle.Bold)) style |= TTF_FontStyleFlags.TTF_STYLE_BOLD;
+				if (font.Value.SyntheticStyle.HasFlag(TextStyle.Italic)) style |= TTF_FontStyleFlags.TTF_STYLE_ITALIC;
+				if (style != TTF_FontStyleFlags.TTF_STYLE_NORMAL) SDL3_ttf.TTF_SetFontStyle(newFont, style);
 
 				fontPtr = (nint)newFont;
 				_fonts[fontName] = fontPtr;

@@ -212,7 +212,14 @@ namespace KGUI
 						continue;
 					}
 
-					fonts[font.Key] = new Font { path = pathElement.GetString()!, size = size };
+					fonts[font.Key] = new Font
+					{
+						path = pathElement.GetString()!,
+						size = size,
+						bold = ReadOptionalString(fontElement, "bold"),
+						italic = ReadOptionalString(fontElement, "italic"),
+						boldItalic = ReadOptionalString(fontElement, "boldItalic"),
+					};
 				}
 			}
 		}
@@ -554,6 +561,11 @@ namespace KGUI
 			return null;
 		}
 
+		static string? ReadOptionalString(JsonElement element, string name)
+		{
+			return element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+		}
+
 		public Font? GetFont(string fontName)
 		{
 			if (fonts.TryGetValue(fontName, out Font font))
@@ -563,10 +575,59 @@ namespace KGUI
 			return null;
 		}
 
+		/// <summary>
+		/// Resolves a font name that may carry a style suffix ("Default:bold", "Default:italic", "Default:bolditalic")
+		/// to the file to load. When the font has no file for that style, the style comes back in syntheticStyle
+		/// so the renderer can fake it.
+		/// </summary>
+		public FontFace? GetFontFace(string fontName)
+		{
+			string baseName = fontName;
+			TextStyle style = TextStyle.Regular;
+			int colon = fontName.LastIndexOf(':');
+			if (colon >= 0)
+			{
+				baseName = fontName[..colon];
+				style = fontName[(colon + 1)..].ToLowerInvariant() switch
+				{
+					"bold" => TextStyle.Bold,
+					"italic" => TextStyle.Italic,
+					"bolditalic" => TextStyle.Bold | TextStyle.Italic,
+					_ => TextStyle.Regular
+				};
+			}
+
+			if (!fonts.TryGetValue(baseName, out Font font)) return null;
+
+			string? variant = style switch
+			{
+				TextStyle.Bold => font.bold,
+				TextStyle.Italic => font.italic,
+				TextStyle.Bold | TextStyle.Italic => font.boldItalic,
+				_ => null
+			};
+			if (variant != null) return new FontFace(variant, font.size, TextStyle.Regular);
+			return new FontFace(font.path, font.size, style);
+		}
+
+		/// <summary>The font name to pass to DrawText/MeasureText* for a style of a font from the styles.</summary>
+		public static string StyledFontName(string fontName, TextStyle style) => style switch
+		{
+			TextStyle.Bold => fontName + ":bold",
+			TextStyle.Italic => fontName + ":italic",
+			TextStyle.Bold | TextStyle.Italic => fontName + ":bolditalic",
+			_ => fontName
+		};
+
+		public readonly record struct FontFace(string Path, int Size, TextStyle SyntheticStyle);
+
 		public struct Font
 		{
 			public string path;
 			public int size;
+			public string? bold;
+			public string? italic;
+			public string? boldItalic;
 		}
 
 		public struct Appearance

@@ -20,4 +20,7 @@
 	<Button id="LoadCrowbarStylesButton" x="380" y="36" width="120" height="24" text="Load Crowbar Styles" onClick="LoadCrowbarStyles" />
 	<Button id="LoadDefaultStylesButton" x="380" y="64" width="120" height="24" text="Load Default Styles" onClick="LoadDefaultStyles" />
 	<Button id="OpenImageTestsButton" x="380" y="92" width="120" height="24" text="Open Image Tests" onClick="OpenImageTests" />
+
+	<RichText id="RichTextSample" x="320" y="130" width="300" height="200" onLinkClicked="LinkClicked"
+		text="This is [b]bold[/b], [i]italic[/i], [b][i]both[/i][/b] and [u]underlined[/u] text in a [color=#E0A050]RichText[/color] control that wraps long lines to fit its width.[br][br]Links: [url=https://example.com]open example.com[/url] or [url=action:clear]clear the [b]entries[/b][/url].[br]Literal [[b] brackets stay as text." />
 </TestWindow>
