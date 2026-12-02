@@ -219,6 +219,7 @@ namespace KGUI
 						bold = ReadOptionalString(fontElement, "bold"),
 						italic = ReadOptionalString(fontElement, "italic"),
 						boldItalic = ReadOptionalString(fontElement, "boldItalic"),
+						antialias = !fontElement.TryGetProperty("antialias", out JsonElement antialiasElement) || antialiasElement.ValueKind != JsonValueKind.False,
 					};
 				}
 			}
@@ -606,8 +607,8 @@ namespace KGUI
 				TextStyle.Bold | TextStyle.Italic => font.boldItalic,
 				_ => null
 			};
-			if (variant != null) return new FontFace(variant, font.size, TextStyle.Regular);
-			return new FontFace(font.path, font.size, style);
+			if (variant != null) return new FontFace(variant, font.size, TextStyle.Regular, font.antialias);
+			return new FontFace(font.path, font.size, style, font.antialias);
 		}
 
 		/// <summary>The font name to pass to DrawText/MeasureText* for a style of a font from the styles.</summary>
@@ -619,7 +620,7 @@ namespace KGUI
 			_ => fontName
 		};
 
-		public readonly record struct FontFace(string Path, int Size, TextStyle SyntheticStyle);
+		public readonly record struct FontFace(string Path, int Size, TextStyle SyntheticStyle, bool Antialias);
 
 		public struct Font
 		{
@@ -628,6 +629,7 @@ namespace KGUI
 			public string? bold;
 			public string? italic;
 			public string? boldItalic;
+			public bool antialias;
 		}
 
 		public struct Appearance

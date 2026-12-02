@@ -13,6 +13,8 @@ namespace KGUI.SDL
 		private Dictionary<string, nint> _textures = [];
 
 		private Dictionary<string, nint> _fonts = [];
+		private Dictionary<string, float> _fontScales = [];
+		private HashSet<string> _pixelFonts = [];
 
 		private Dictionary<string, GCHandle> _fontDataHandles = [];
 
@@ -254,7 +256,8 @@ namespace KGUI.SDL
 				}
 
 				SDL_IOStream* ioStream = SDL3.SDL_IOFromConstMem(fontDataPtr, dataLength);
-				TTF_Font* newFont = SDL3_ttf.TTF_OpenFontIO(ioStream, true, font.Value.Size * _renderScale);
+				float fontScale = font.Value.Antialias ? _renderScale : 1f;
+				TTF_Font* newFont = SDL3_ttf.TTF_OpenFontIO(ioStream, true, font.Value.Size * fontScale);
 				if (newFont == null)
 				{
 					Console.WriteLine($"Failed to load font {fontName}, unable to open font");
@@ -266,8 +269,15 @@ namespace KGUI.SDL
 				if (font.Value.SyntheticStyle.HasFlag(TextStyle.Italic)) style |= TTF_FontStyleFlags.TTF_STYLE_ITALIC;
 				if (style != TTF_FontStyleFlags.TTF_STYLE_NORMAL) SDL3_ttf.TTF_SetFontStyle(newFont, style);
 
+				if (!font.Value.Antialias)
+				{
+					SDL3_ttf.TTF_SetFontHinting(newFont, TTF_HintingFlags.TTF_HINTING_MONO);
+					_pixelFonts.Add(fontName);
+				}
+
 				fontPtr = (nint)newFont;
 				_fonts[fontName] = fontPtr;
+				_fontScales[fontName] = fontScale;
 			}
 			
 			return (TTF_Font*)fontPtr;
@@ -312,12 +322,18 @@ namespace KGUI.SDL
 			TTF_Font* font = GetOrLoadFont(fontName);
 			if (font == null) return default;
 
+			bool pixelFont = _pixelFonts.Contains(fontName);
 			SDL_Color fgColor = new SDL_Color { r = color.R, g = color.G, b = color.B, a = color.A };
-			SDL_Surface* surface = SDL3_ttf.TTF_RenderText_Blended(font, (Utf8String)text, 0, fgColor);
+			SDL_Surface* surface = pixelFont
+				? SDL3_ttf.TTF_RenderText_Solid(font, (Utf8String)text, 0, fgColor)
+				: SDL3_ttf.TTF_RenderText_Blended(font, (Utf8String)text, 0, fgColor);
 			if (surface == null) return default;
 
 			SDL_Texture* texture = SDL3.SDL_CreateTextureFromSurface(renderer, surface);
-			TextTextureCache.Entry entry = new((nint)texture, surface->w, surface->h);
+			// Entries are in device pixels; pixel fonts were rasterised at 1x.
+			float upscale = _renderScale / _fontScales[fontName];
+			if (pixelFont) SDL3.SDL_SetTextureScaleMode(texture, SDL_ScaleMode.SDL_SCALEMODE_NEAREST);
+			TextTextureCache.Entry entry = new((nint)texture, (int)MathF.Round(surface->w * upscale), (int)MathF.Round(surface->h * upscale));
 			SDL3.SDL_DestroySurface(surface);
 			return entry;
 		}
@@ -339,6 +355,8 @@ namespace KGUI.SDL
 			}
 			_textures.Clear();
 			_fonts.Clear();
+			_fontScales.Clear();
+			_pixelFonts.Clear();
 			_fontDataHandles.Clear();
 		}
 
@@ -371,7 +389,7 @@ namespace KGUI.SDL
 				if (font == null) return 0;
 				int height;
 				SDL3_ttf.TTF_GetStringSize(font, (Utf8String)text, 0, null, &height);
-				return (int)(height / _renderScale);
+				return (int)(height / _fontScales[fontName]);
 			}
 		}
 
@@ -383,7 +401,7 @@ namespace KGUI.SDL
 				if (font == null) return 0;
 				int width;
 				SDL3_ttf.TTF_GetStringSize(font, (Utf8String)text, 0, &width, null);
-				return (int)(width / _renderScale);
+				return (int)(width / _fontScales[fontName]);
 			}
 		}
 	}
