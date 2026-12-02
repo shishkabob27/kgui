@@ -250,9 +250,6 @@ namespace KGUI
 						continue;
 					}
 
-					if (!IsKnownControl(appearance.Key))
-						Console.WriteLine("StylesManager: appearance \"" + appearance.Key + "\" does not match any loaded control class!");
-
 					Appearance? parsedAppearance = ParseAppearance(appearanceElement);
 					if (parsedAppearance == null)
 					{
@@ -409,18 +406,6 @@ namespace KGUI
 			foreach (JsonElement step in element.EnumerateArray())
 				steps.Add(step.GetString() ?? "");
 			return steps;
-		}
-
-		static bool IsKnownControl(string controlName)
-		{
-			try
-			{
-				return ControlRegistry.TryGetType(controlName, out _);
-			}
-			catch (InvalidOperationException)
-			{
-				return true;
-			}
 		}
 
 		public static Appearance? ParseAppearance(JsonElement appearanceElement)

@@ -73,6 +73,10 @@ namespace KGUI.Controls
 		[XmlAttribute("text")]
 		public string Text { get; set; } = "";
 
+		// Draws with this control from the styles' "appearances" instead of the one named after the class.
+		[XmlAttribute("appearance")]
+		public string AppearanceName { get; set; } = "";
+
 		public virtual void OnListViewRowWidthChanged() { }
 
 		public virtual void OnChildrenLayoutComplete() { }
@@ -213,7 +217,10 @@ namespace KGUI.Controls
 
 		public virtual void DrawAppearance(string appearanceName)
 		{
-			StylesManager.AppearanceRenderState? state = StylesManager.Instance.GetAppearanceRenderState(this.GetType().Name, appearanceName);
+			StylesManager.AppearanceRenderState? state = null;
+			if (AppearanceName != "")
+				state = StylesManager.Instance.GetAppearanceRenderState(AppearanceName, appearanceName);
+			state ??= StylesManager.Instance.GetAppearanceRenderState(this.GetType().Name, appearanceName);
 			if (state == null) return;
 
 			foreach (var step in state.Value.steps ?? [])
