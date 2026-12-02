@@ -31,6 +31,7 @@ namespace KGUI.Controls
 
 			SelectedTabPage = TabPages.FirstOrDefault();
 			if (SelectedTabPage != null) TabSelected(SelectedTabPage.ID);
+			else if (TabList?.GetChildren().OfType<TabItem>().FirstOrDefault() is TabItem firstTab) firstTab.selected = true;
 		}
 
 		public override void Update()

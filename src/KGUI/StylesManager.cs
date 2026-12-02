@@ -457,6 +457,17 @@ namespace KGUI
 			return colorCache.GetOrAdd(colorName, ParseColor);
 		}
 
+		// Uses the first name the styles define, so a theme can leave optional colors out.
+		public Color GetColor(string colorName, params string[] fallbacks)
+		{
+			if (colors.ContainsKey(colorName)) return GetColor(colorName);
+			foreach (string fallback in fallbacks)
+			{
+				if (colors.ContainsKey(fallback)) return GetColor(fallback);
+			}
+			return GetColor(fallbacks.Length > 0 ? fallbacks[^1] : colorName);
+		}
+
 		// for colors that cant be parsed
 		static readonly Color InvalidColor = Color.Magenta;
 
