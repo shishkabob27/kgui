@@ -135,7 +135,7 @@ namespace KGUI.SDL
 							window.OnMouseUp((int)e.button.x, (int)e.button.y, (int)e.button.button);
 							break;
 						case SDL_EventType.SDL_EVENT_MOUSE_WHEEL:
-							window.OnMouseScroll((int)e.wheel.x, (int)e.wheel.y);
+							window.OnMouseScroll(e.wheel.integer_x, e.wheel.integer_y);
 							break;
 						case SDL_EventType.SDL_EVENT_KEY_DOWN:
 							window.OnKeyDown(SDLUtils.KeyCodeToKGUIKeyCode(e.key.key), SDLUtils.KeyModifierToKGUIKeyModifier(e.key.mod));

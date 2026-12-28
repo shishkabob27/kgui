@@ -249,7 +249,7 @@ namespace KGUI.SDL
 					case SDL_EventType.SDL_EVENT_MOUSE_WHEEL:
 					{
 						BaseWindow? topMostWindow = GetTopMostWindow(_mouseX, _mouseY);
-						topMostWindow?.OnMouseScroll((int)e.wheel.x, (int)e.wheel.y);
+						topMostWindow?.OnMouseScroll(e.wheel.integer_x, e.wheel.integer_y);
 						break;
 					}
 					case SDL_EventType.SDL_EVENT_KEY_DOWN:
