@@ -511,6 +511,7 @@ namespace KGUI
 
 		public void HandleMouseWheelEvent(int scrollY)
 		{
+			if (scrollY == 0) return;
 			UIControl? scrollTarget = GetScrollTargetAt(mouseX, mouseY);
 			scrollTarget?.OnScroll?.Invoke(scrollTarget, scrollY);
 		}
