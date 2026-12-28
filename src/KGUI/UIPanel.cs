@@ -386,26 +386,15 @@ namespace KGUI
 			return GetTopmostControlAt(mx, my, includeNonMouseControls: false);
 		}
 
-		// get higher ZIndex wins or the first control the walk reaches
 		public UIControl? GetTopmostControlAt(int mx, int my, bool includeNonMouseControls)
 		{
-			List<(UIControl control, int depth)> hits = HitsAt(mx, my, includeNonMouseControls);
-			return hits.Count == 0 ? null : hits.MaxBy(hit => hit.control.ZIndex).control;
+			return GetControlsAt(mx, my, includeNonMouseControls).FirstOrDefault();
 		}
 
 		public List<UIControl> GetControlsAt(int mx, int my, bool includeNonMouseControls)
 		{
-			return HitsAt(mx, my, includeNonMouseControls)
-				.OrderByDescending(hit => hit.control.ZIndex)
-				.ThenByDescending(hit => hit.depth)
-				.Select(hit => hit.control)
-				.ToList();
-		}
-
-		List<(UIControl control, int depth)> HitsAt(int mx, int my, bool includeNonMouseControls)
-		{
-			List<(UIControl control, int depth)> hits = [];
-			void Walk(UIControl control, int parentX, int parentY, int depth)
+			List<UIControl> hits = [];
+			void Walk(UIControl control, int parentX, int parentY)
 			{
 				if (!control.Visible || !control.Enabled)
 					return;
@@ -418,18 +407,22 @@ namespace KGUI
 				if (!inside)
 					return;
 
-				foreach (var child in control.GetChildren(false))
-					Walk(child, ax, ay, depth + 1);
+				WalkChildren(control, ax, ay);
 
 				if (!includeNonMouseControls && !control.AcceptMouseEvents)
 					return;
 
-				hits.Add((control, depth));
+				hits.Add(control);
 			}
 
-			foreach (var rootChild in RootControl.GetChildren(false))
-				Walk(rootChild, RootControl.X, RootControl.Y, 0);
+			void WalkChildren(UIControl control, int ax, int ay)
+			{
+				List<UIControl> drawOrder = control.GetDrawOrder();
+				for (int i = drawOrder.Count - 1; i >= 0; i--)
+					Walk(drawOrder[i], ax, ay);
+			}
 
+			WalkChildren(RootControl, RootControl.X, RootControl.Y);
 			return hits;
 		}
 
